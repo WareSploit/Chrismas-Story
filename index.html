@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Лавка Санты — Новогодняя смена</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101827;--panel:rgba(24,36,55,.88);--panel2:#202f46;--line:rgba(255,255,255,.1);--gold:#f2ca83;--gold2:#d9a95e;--cream:#fff4df;--muted:#aab7c8;--green:#9dc8a8;--red:#e29b9b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#344660 0,transparent 55%),linear-gradient(145deg,#101827,#211d2b 75%,#30212b);color:var(--cream);font-family:Nunito,system-ui,sans-serif;overflow-x:hidden}button{font:inherit;color:inherit;cursor:pointer;border:0}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}.hidden{display:none!important}.app{width:min(1180px,100%);margin:auto;padding:20px;position:relative;z-index:2}
+.glass{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;box-shadow:0 18px 48px #0004}
+.icon{width:21px;height:21px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon.lg{width:28px;height:28px}
+button{transition:transform .2s,background .2s,border-color .2s}button:hover{transform:translateY(-2px)}button:active{transform:scale(.97)}
+.btn{padding:12px 18px;border-radius:12px;font-weight:900;font-size:13px}.gold{background:linear-gradient(135deg,#f6d99f,#dba95c);color:#342719;box-shadow:0 7px 20px #d9a95e33}.secondary{background:#34445c;border:1px solid var(--line)}.danger{background:#74434c}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+#intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:#0b1220e8;backdrop-filter:blur(8px)}.intro-card{width:min(1000px,100%);min-height:550px;position:relative;overflow:hidden;border:1px solid #f2ca8355;border-radius:28px;background:#172238;box-shadow:0 30px 100px #0009;display:flex;align-items:flex-end}.intro-art{position:absolute;inset:0;background:linear-gradient(90deg,#101827ef 0%,#101827a8 42%,#10182718 100%),linear-gradient(0deg,#101827d9,transparent 60%),url('assets/christmas-village.png') center/cover}.intro-content{position:relative;padding:clamp(24px,6vw,65px);max-width:620px}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase}.intro-content h1{font:700 clamp(42px,8vw,78px)/.95 'Mountains of Christmas',cursive;color:var(--gold);margin:14px 0}.intro-content p{color:#e0e5ed;line-height:1.7;max-width:470px}.intro-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.intro-note{font-size:11px!important;color:#c1cada!important;margin-top:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#874b50,#503047);border:1px solid #ffffff24;color:var(--gold)}.brand h2{font:700 29px 'Mountains of Christmas',cursive;color:var(--gold);margin:0}.brand p{margin:0;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase}.stats{display:flex;gap:8px;align-items:center}.stat{display:flex;align-items:center;gap:8px;padding:9px 13px;min-width:94px}.stat .icon{color:var(--gold)}.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}.stat strong{font-size:16px;color:var(--gold)}.icon-btn{width:42px;height:42px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}
+.progress{padding:14px 18px;margin-bottom:16px}.progress-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}.progress-top strong{color:var(--gold)}.track{height:8px;background:#070d17;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#b77d42,#ffe2a3);border-radius:inherit;transition:width .4s}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px;margin-bottom:16px}.scene{padding:22px;min-height:340px;position:relative;overflow:hidden;background:linear-gradient(135deg,#263953ed,#202b40f2)}.scene:before,.scene:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff0a;border-radius:50%;pointer-events:none}.scene:before{left:-90px;bottom:-120px}.scene:after{right:-100px;top:-130px}.scene-heading{text-align:center;color:var(--gold);font:700 26px 'Mountains of Christmas',cursive;margin-bottom:14px}.customer{display:flex;align-items:center;flex-direction:column;animation:arrive .45s ease}.avatar{width:118px;height:118px;border-radius:50%;overflow:hidden;border:4px solid var(--gold);background:#d9c6a9;box-shadow:0 0 0 7px #f2ca831c,0 12px 28px #0006}.avatar img{width:100%;height:100%;object-fit:cover}.avatar-fallback{height:100%;display:grid;place-items:center;color:#573c2b;font-size:58px}.name{font-size:19px;font-weight:900;margin-top:10px}.mood{font-size:12px;color:var(--muted)}.bubble{margin-top:14px;padding:12px 20px;background:#f4e8d1;color:#45362d;border-radius:15px;text-align:center;max-width:100%;font-weight:900;box-shadow:0 6px 20px #0003}.bubble small{display:block;color:#89745f;font-size:9px;letter-spacing:1.5px;margin-bottom:4px}.order-items{font-size:20px;letter-spacing:5px;display:flex;align-items:center;justify-content:center;gap:14px;min-height:86px}.order-items svg{width:54px;height:54px;color:#b77d42;stroke:currentColor;stroke-width:1.7;fill:none;filter:drop-shadow(0 3px 2px #b77d4230)}.message{min-height:18px;margin-top:11px;color:var(--gold);font-size:12px;text-align:center}
+.side{padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:15px}.side-label{text-align:center;color:var(--muted);font-size:10px;letter-spacing:1.4px;text-transform:uppercase}.timer{width:122px;height:122px;border-radius:50%;margin:8px auto 0;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--pct,100%),#ffffff12 0);position:relative}.timer:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#202d43}.timer-inner{position:relative;text-align:center}.timer strong{display:block;font-size:34px;color:var(--gold);line-height:1}.timer small{font-size:9px;color:var(--muted)}.lives{display:flex;justify-content:center;gap:9px;color:#e8a4a4}.combo{text-align:center;background:#0b1321a8;border-radius:13px;padding:10px}.combo strong{display:block;color:var(--gold);font-size:24px}.combo small{font-size:9px;color:var(--muted);letter-spacing:1px}
+.shop{padding:18px;margin-bottom:16px}.shop-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.shop-head h3{margin:0;color:var(--gold);font:700 26px 'Mountains of Christmas',cursive}.shop-head span{font-size:11px;color:var(--muted)}.products{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.product{position:relative;min-width:0;padding:13px 5px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;text-align:center}.product:hover,.product.selected{border-color:var(--gold);background:#f2ca8318}.product svg{width:38px;height:38px;color:var(--gold);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin-bottom:7px;filter:drop-shadow(0 3px 5px #0003)}.product:nth-child(1) svg{color:#f0b96f}.product:nth-child(2) svg{color:#e89b9b}.product:nth-child(3) svg{color:#a9c8ef}.product:nth-child(4) svg{color:#f6d47f}.product:nth-child(5) svg{color:#9bc9a6}.product:nth-child(6) svg{color:#b9d8ee}.product b{display:block;font-size:11px}.product small{display:block;color:var(--gold);font-size:10px;margin-top:4px}.count{position:absolute;right:-5px;top:-6px;background:var(--gold);color:#302418;border-radius:20px;min-width:21px;height:21px;display:none;place-items:center;font-size:11px;font-weight:900}.product.has .count{display:grid}.basket{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px;background:#09111e88;border-radius:13px}.basket-text{font-size:12px;color:var(--muted)}.basket-text b{color:var(--cream)}.basket-actions{display:flex;gap:8px}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.hint{font-size:11px;color:var(--muted)}.modal-wrap{position:fixed;inset:0;z-index:35;display:grid;place-items:center;padding:16px;background:#050914c9;backdrop-filter:blur(8px)}.modal{width:min(440px,100%);max-height:90vh;overflow:auto;background:#202d43;border:1px solid #f2ca8355;border-radius:20px;padding:24px;box-shadow:0 25px 80px #0008}.modal h2{margin:0 0 8px;color:var(--gold);font:700 30px 'Mountains of Christmas',cursive}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.upgrade{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#ffffff09;margin:9px 0}.upgrade .icon{color:var(--gold);width:27px;height:27px}.upgrade div{flex:1}.upgrade b{font-size:12px}.upgrade small{display:block;color:var(--muted);font-size:10px}.upgrade button{background:var(--gold);color:#302418;border-radius:8px;padding:8px;font-size:10px;font-weight:900}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.result-grid div{background:#ffffff0b;padding:12px;text-align:center;border-radius:12px}.result-grid strong{display:block;color:var(--gold);font-size:22px}.result-grid small{color:var(--muted);font-size:10px}.footer{text-align:center;color:#7f8da2;font-size:10px;padding:18px 0 4px}
+@keyframes arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}.shake{animation:shake .3s}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center}.timer{width:95px;height:95px}.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){.app{padding:12px}.intro-card{min-height:570px}.intro-art{background-position:58% center;background-image:linear-gradient(0deg,#101827f5 0%,#101827a8 65%,#10182720 100%),url('assets/christmas-village.png')}.intro-content{padding:25px}.intro-content h1{font-size:52px}.intro-content p{font-size:13px}.brand{width:100%}header{flex-wrap:wrap}.stats{width:100%;display:grid;grid-template-columns:repeat(3,1fr) 42px}.stat{min-width:0;padding:8px;justify-content:center}.stat strong{font-size:14px}.scene{padding:17px 12px}.avatar{width:105px;height:105px}.side{padding:12px 6px;gap:7px}.side-label{font-size:9px}.timer{width:78px;height:78px}.timer strong{font-size:25px}.combo{padding:8px 2px}.combo strong{font-size:20px}.shop{padding:13px}.products{gap:7px}.product{padding:12px 3px}.product b{font-size:10px}.product svg{width:32px;height:32px}.basket{align-items:stretch}.basket-actions{width:100%}.basket-actions button{flex:1;padding:11px 6px}.bottom{justify-content:center}.btn{font-size:12px;padding:11px 13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== Рождественский редизайн ===== */
+@property --pct{syntax:'<percentage>';inherits:true;initial-value:100%}
+:root{--panel:rgba(14,28,38,.78);--panel2:#1c3238;--line:rgba(255,236,200,.14);--gold:#f6d28f;--green:#8fd0a4;--red:#ef8c86}
+body{background:#08101f}
+.app{padding-top:34px}
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#070d1f 0%,#0f2237 46%,#1d3a4a 78%,#2b4b54 100%)}
+.aurora{position:absolute;left:-20%;width:140%;height:50%;}
+.a1{top:-6%;opacity:.42;background:radial-gradient(ellipse at 30% 50%,#2fbf8f,transparent 60%),radial-gradient(ellipse at 72% 40%,#3d7fd8,transparent 55%);animation:drift 24s ease-in-out infinite alternate}
+.a2{top:6%;opacity:.26;background:radial-gradient(ellipse at 62% 50%,#b0479f,transparent 55%),radial-gradient(ellipse at 20% 60%,#2fbf8f,transparent 55%);animation:drift 32s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-6%) skewX(-4deg)}to{transform:translateX(6%) skewX(4deg) scale(1.08)}}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.8)}50%{opacity:1;transform:scale(1.6)}}
+.shoot{position:absolute;top:14%;left:78%;width:130px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;transform:rotate(-28deg);animation:shoot 15s ease-in 3s infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-28deg)}2%{opacity:1}9%{opacity:0;transform:translate(-420px,230px) rotate(-28deg)}100%{opacity:0}}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:36vh;min-height:210px}
+.win{animation:flicker 3.5s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:.8}45%{opacity:1}60%{opacity:.7}}
+#garland{position:fixed;top:0;left:0;right:0;height:46px;z-index:45;pointer-events:none}
+#garland svg{position:absolute;inset:0;width:100%;height:100%}
+#garland path{fill:none;stroke:#0b1713;stroke-width:2;vector-effect:non-scaling-stroke}
+.bulb{position:absolute;width:10px;height:14px;margin-left:-5px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:glow 2.8s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes glow{0%,100%{opacity:.4}50%{opacity:1}}
+.glass{box-shadow:0 18px 48px #0006,inset 0 1px 0 #ffffff14;transition:border-color .4s}
+.scene{background:linear-gradient(135deg,#1f3b45ee,#1a2a3df2)}
+.scene-heading:after{content:"";display:block;width:90px;height:5px;margin:8px auto 0;border-radius:5px;background:repeating-linear-gradient(135deg,#d9525c 0 8px,#fff4df 8px 16px);opacity:.85}
+.avatar{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.gold{position:relative;overflow:hidden}
+.gold:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff8 50%,transparent 65%);transform:translateX(-130%);transition:transform .8s ease}
+.gold:hover:after{transform:translateX(130%)}
+button{transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s,opacity .3s,box-shadow .3s}
+.icon-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.product{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s,box-shadow .3s}
+.product:hover{transform:translateY(-4px)}.product.selected{animation:hintpulse 1.4s ease-in-out infinite}
+@keyframes hintpulse{50%{box-shadow:0 0 0 5px #f6d28f33}}
+.product.pop{animation:prodpop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes prodpop{40%{transform:scale(1.1)}}
+.product.has .count{animation:popin .4s cubic-bezier(.3,1.8,.5,1)}
+@keyframes popin{from{transform:scale(.3)}}
+.timer{transition:--pct .1s linear}.timer.low strong{color:var(--red);animation:beat .8s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.14)}}
+.stat strong.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.35)}}
+.bubble{animation:rise .5s both}
+.floaty{position:absolute;left:50%;top:42%;font:900 28px/1 Nunito,sans-serif;color:var(--gold);pointer-events:none;text-shadow:0 2px 12px #000a;animation:floatup 1.2s ease-out forwards}
+@keyframes floatup{from{opacity:0;transform:translate(-50%,10px) scale(.7)}20%{opacity:1}to{opacity:0;transform:translate(-50%,-70px) scale(1.1)}}
+.modal-wrap{z-index:55;transition:opacity .35s ease,visibility 0s}
+.modal-wrap.hidden,#intro.hidden{display:grid!important;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s .35s}
+#regModal{z-index:60}
+.modal{transition:transform .45s cubic-bezier(.2,1.1,.3,1),opacity .35s}
+.modal-wrap.hidden .modal{transform:translateY(20px) scale(.95);opacity:0}
+.modal{background:linear-gradient(160deg,#233a42,#1b2a3a)}
+#intro{transition:opacity .6s ease,visibility 0s}
+#intro.hidden{transition:opacity .6s ease,visibility 0s .6s}
+.intro-card{transition:transform .7s cubic-bezier(.2,.8,.2,1)}#intro.hidden .intro-card{transform:scale(1.05)}
+.intro-art{animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.07)}}
+.intro-content>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.intro-content>:nth-child(2){animation-delay:.1s}.intro-content>:nth-child(3){animation-delay:.2s}.intro-content>:nth-child(4){animation-delay:.3s}.intro-content>:nth-child(5){animation-delay:.4s}.intro-content>:nth-child(6){animation-delay:.5s}
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:#d8e0ea}.who b{color:var(--gold);font-size:15px}
+.link{background:none;color:var(--gold);text-decoration:underline;font-size:12px;font-weight:700;padding:0 4px}.link:hover{transform:none}
+.stack{display:grid;gap:10px;margin-top:18px}.stack .btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.field{display:flex;gap:8px;margin-top:6px}
+.field input{flex:1;min-width:0;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0a141c;color:var(--cream);font:800 16px Nunito,sans-serif;transition:border-color .3s,box-shadow .3s}
+.field input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px #f6d28f22}
+.err{min-height:18px;margin-top:8px;color:var(--red);font-size:12px}
+.modal.wide{width:min(520px,100%)}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);background:#0a141c99;border-radius:12px;padding:4px;margin:14px 0 10px}
+.tabs button{position:relative;z-index:1;background:none;padding:9px 2px;font-size:12px;font-weight:800;color:var(--muted);border-radius:9px;transition:color .3s}.tabs button:hover{transform:none}.tabs button.on{color:#33261a}
+.pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:9px;background:linear-gradient(135deg,#f6d99f,#dba95c);transition:transform .5s cubic-bezier(.3,1.25,.4,1)}
+.cat-hint{text-align:center;margin:0 0 8px!important;font-size:11px!important}
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:#ffffff09;font-size:14px;animation:rise .5s both;animation-delay:calc(var(--i)*45ms)}
+.row.me{background:#f6d28f22;box-shadow:inset 0 0 0 1px #f6d28f77}
+.rk{text-align:center;font-weight:900;color:var(--muted)}.m1{color:#ffd76a}.m2{color:#cfd8e3}.m3{color:#d9955b}
+.row em{font-style:normal;font-weight:900;color:var(--gold)}
+.tag{margin-left:7px;padding:1px 6px;border:1px solid var(--line);border-radius:6px;font-size:9px;color:var(--muted)}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.skill{text-align:center;padding:9px 2px;border-radius:12px;background:#ffffff09;font-size:10px;color:var(--muted);transition:background .4s}.skill strong{display:block;font-size:18px;color:var(--cream)}
+.skill.best{background:linear-gradient(135deg,#f6d99f,#dba95c);color:#4a3720}.skill.best strong{color:#2f2214}
+.best-line{text-align:center;color:var(--gold)!important;font-weight:800}.fine{font-size:11px!important;margin-top:0}
+@media(max-width:540px){.stats{grid-template-columns:repeat(3,1fr) 42px 42px}.rk{font-size:13px}}
+
+.tabs.two{grid-template-columns:1fr 1fr}.tabs.two .pill{width:calc((100% - 8px)/2)}
+.field+.field{margin-top:10px}.empty{text-align:center;color:var(--muted);padding:18px 0;font-size:13px}
+#authHint{margin:10px 0 0}
+.hint,.footer{color:#cdd9e3;text-shadow:0 1px 8px #0a1722}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<symbol id="i-sack" viewBox="0 0 24 24"><path d="M9 4c1.5 1 4.5 1 6 0M10 4l1-2h2l1 2M7 8c-2 2-3 5-2 9 1 4 13 4 14 0 1-4 0-7-2-9-2-2-8-2-10 0Z"/><path d="M8 11c2 1 6 1 8 0"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6Z"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.5c-.7-.7-1.6-1-3-1-1.7 0-3 .8-3 2s1.2 1.8 3 2.2 3 1 3 2.3-1.3 2.2-3 2.2c-1.3 0-2.4-.4-3.2-1.2M12 5.5v13"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 10h18v11H3zM2 7h20v3H2zM12 7v14M12 7C7 7 5 2 8 2c3 0 4 5 4 5Zm0 0c5 0 7-5 4-5-3 0-4 5-4 5Z"/></symbol>
+<symbol id="i-candy" viewBox="0 0 24 24"><path d="m7 7-4-4M7 17l-4 4M17 7l4-4M17 17l4 4M7 7l10 10M17 7 7 17"/><rect x="7" y="7" width="10" height="10" rx="3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="m12 2-5 7h3l-5 6h5l-4 6h12l-4-6h5l-5-6h3l-5-7Z"/><path d="M12 21v2"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10l3-1 1-3M20 14l-3 1-1 3M4 14l3 1 1 3M20 10l-3-1-1-3"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4ZM16 9a5 5 0 0 1 0 6M18 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4ZM17 9l5 6m0-6-5 6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="m13 2-3 9h7L9 22l2-9H4l9-11Z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.5 1.8c-1.3 1.2-2 1.6-2 3.2M12 17.5v.1"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8L7 4Z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5v.1M15.5 8.5v.1M12 12v.1M8.5 15.5v.1M15.5 15.5v.1"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+</svg>
+<div id="bg"><div class="aurora a1"></div><div class="aurora a2"></div><div class="stars" id="stars"></div><div class="shoot"></div>
+<svg class="hills" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><g id="pine"><path d="M0-70 20-38H9L27-8H-27L-9-38H-20Z" fill="#12362f"/><path d="M0-70 8-52H-8ZM-9-38H9L12-42H-12ZM-27-8H27L23-14H-23Z" fill="#e7f1f5" opacity=".85"/><rect x="-3" y="-8" width="6" height="9" fill="#2a1c1c"/></g></defs>
+<path d="M0 185C150 135 300 170 450 148S750 118 900 158s200 12 300-20V300H0Z" fill="#2b4b5c"/>
+<g transform="translate(60 205) scale(1.3)"><use href="#pine"/></g><g transform="translate(140 195) scale(1)"><use href="#pine"/></g><g transform="translate(1080 190) scale(1.2)"><use href="#pine"/></g><g transform="translate(1150 200) scale(1.5)"><use href="#pine"/></g>
+<g transform="translate(930 190)"><rect x="-34" y="-30" width="68" height="40" fill="#5b3a3a"/><path d="M-42-30 0-62 42-30Z" fill="#e7f1f5"/><rect x="-10" y="-20" width="18" height="16" rx="2" fill="#ffcf70" class="win"/></g>
+<path d="M0 238C200 205 380 248 600 226S1000 200 1200 236V300H0Z" fill="#3d6074"/>
+
+<path d="M0 275C300 250 500 285 760 266S1050 255 1200 272V300H0Z" fill="#527689"/></svg></div>
+<div id="garland"></div>
+<canvas id="snow"></canvas>
+<section id="intro">
+ <div class="intro-card"><div class="intro-art"></div><div class="intro-content">
+  <div class="eyebrow">Северный полюс · Рождественская история</div>
+  <h1>Лавка<br>Санты</h1>
+  <p>Сегодня твоя первая смена в самой уютной лавке Северного полюса. Санты уже в очереди — собирай их заказы, зарабатывай монеты и помоги подготовить праздник!</p>
+  <div class="who"><svg class="icon"><use href="#i-user"/></svg><span>Смену открывает</span><b id="whoName">—</b><button class="link" id="changeNick">сменить аккаунт</button></div><div class="intro-actions"><button class="btn gold" id="startBtn">Начать игру <svg class="icon"><use href="#i-gift"/></svg></button><button class="btn secondary" id="introBoard"><svg class="icon"><use href="#i-trophy"/></svg> Рекорды</button><button class="btn secondary" id="introHelp">Как играть</button></div>
+  <p class="intro-note" id="saveNote">Лучше играть со звуком · Прогресс сохраняется на этом устройстве</p>
+ </div></div>
+</section>
+<div class="app">
+<header>
+ <div class="brand"><div class="brand-mark"><svg class="icon lg"><use href="#i-tree"/></svg></div><div><h2>Лавка Санты</h2><p>Смена · <b id="hdrNick"></b></p></div></div>
+ <div class="stats">
+  <div class="stat glass"><svg class="icon"><use href="#i-coin"/></svg><div><small>Монеты</small><strong id="coins">0</strong></div></div>
+  <div class="stat glass"><svg class="icon"><use href="#i-star"/></svg><div><small>Уровень</small><strong id="level">1</strong></div></div>
+  <div class="stat glass"><svg class="icon"><use href="#i-zap"/></svg><div><small>Комбо</small><strong id="combo">0</strong></div></div>
+  <button class="icon-btn" id="pauseBtn" aria-label="Пауза" disabled><svg class="icon"><use href="#i-pause"/></svg></button><button class="icon-btn" id="soundBtn" aria-label="Включить или выключить звук"><svg class="icon"><use href="#i-volume"/></svg></button>
+ </div>
+</header>
+<section class="progress glass"><div class="progress-top"><span>Опыт продавца</span><strong id="xpText">0 / 100 XP</strong></div><div class="track"><div class="fill" id="xpFill"></div></div></section>
+<main>
+ <div class="layout">
+  <section class="scene glass" id="mainScene"><div class="scene-heading">Наш дорогой покупатель</div><div class="customer" id="customerArea">
+   <div class="avatar"><img id="santaImage" alt="Портрет Санты"><div class="avatar-fallback hidden" id="avatarFallback">🎅</div></div>
+   <div class="name" id="customerName">Санта</div><div class="mood" id="customerMood">В хорошем настроении</div>
+   <div class="bubble"><small>ХОЧУ ПОЛУЧИТЬ</small><div class="order-items" id="orderText">—</div></div>
+   <div class="message" id="sceneMessage">Собери заказ и порадуй Санту!</div>
+  </div></section>
+  <aside class="side glass">
+   <div><div class="side-label">Время на заказ</div><div class="timer" id="timerCircle"><div class="timer-inner"><strong id="timerText">18</strong><small>СЕКУНД</small></div></div></div>
+   <div><div class="side-label">Осталось ошибок</div><div class="lives" id="lives">♥ ♥ ♥</div></div>
+   <div class="combo"><strong id="comboSide">0×</strong><small>СЕРИЯ ЗАКАЗОВ</small></div>
+  </aside>
+ </div>
+ <section class="shop glass"><div class="shop-head"><h3>Витрина подарков</h3><span>Нажми на товар, чтобы добавить в корзину</span></div><div class="products" id="products"></div>
+  <div class="basket"><div class="basket-text"><b>Корзина:</b> <span id="basketText">Пока пусто</span></div><div class="basket-actions"><button class="btn secondary" id="clearBtn">Очистить</button><button class="btn gold" id="deliverBtn" disabled>Выдать заказ</button></div></div>
+ </section>
+ <div class="bottom"><div class="hint">За каждый точный заказ — монеты и опыт.</div><div style="display:flex;gap:8px"><button class="btn secondary" id="upgradesBtn">Улучшения</button><button class="btn secondary" id="helpBtn"><svg class="icon"><use href="#i-help"/></svg> Правила</button></div></div>
+</main><div class="footer">Сделано с теплом на Северном полюсе · Автосохранение включено</div>
+</div>
+<div class="modal-wrap hidden" id="helpModal"><div class="modal"><h2>Как играть</h2><p>Смотри на заказ в облачке над покупателем. Нажимай на товары на витрине, пока корзина не совпадёт с заказом, и выдавай его до окончания таймера. Ошибки отнимают попытки. Заказы становятся сложнее с каждым уровнем.</p><button class="btn gold" id="closeHelp">Понятно</button></div></div>
+<div class="modal-wrap hidden" id="upgradesModal"><div class="modal"><h2>Мастерская улучшений</h2><p>Монеты: <b id="upgradeCoins">0</b></p><div id="upgradeList"></div><button class="btn secondary" id="closeUpgrades">Закрыть</button></div></div>
+<div class="modal-wrap hidden" id="resultModal"><div class="modal"><h2 id="resultTitle">Смена окончена</h2><p id="resultDescription"></p><div class="result-grid"><div><strong id="resultCoins">0</strong><small>Заработано монет</small></div><div><strong id="resultOrders">0</strong><small>Заказов выполнено</small></div><div><strong id="resultLevel">1</strong><small>Уровень</small></div><div><strong id="resultBest">0</strong><small>Рекорд заказов</small></div></div><div class="stack"><button class="btn gold" id="restartBtn">Начать новую смену</button><button class="btn secondary" id="resBoard"><svg class="icon"><use href="#i-trophy"/></svg> Рекорды</button><button class="btn secondary" id="resMenu"><svg class="icon"><use href="#i-home"/></svg> В меню</button></div></div></div>
+<div class="modal-wrap hidden" id="pauseModal"><div class="modal"><h2>Пауза</h2><p>Таймер остановлен — заказ подождёт. Вернёмся к смене или выйдем в меню?</p><div class="stack"><button class="btn gold" id="resumeBtn"><svg class="icon"><use href="#i-play"/></svg> Продолжить</button><button class="btn secondary" id="pauseBoard"><svg class="icon"><use href="#i-trophy"/></svg> Рекорды</button><button class="btn danger" id="pauseMenu"><svg class="icon"><use href="#i-home"/></svg> Выйти в меню</button></div></div></div>
+<div class="modal-wrap hidden" id="boardModal"><div class="modal wide"><h2>Рекорды</h2><div class="tabs" id="tabs"><span class="pill" id="pill"></span><button data-t="0">Заказы</button><button data-t="1">Комбо</button><button data-t="2">Монеты</button><button data-t="3">Уровень</button></div><p class="cat-hint" id="catHint"></p><div class="rows" id="rows"></div><div class="skills" id="skills"></div><p class="best-line" id="bestLine"></p><p class="fine">Общий рейтинг всех игроков. Результат записывается после каждой смены.</p><button class="btn secondary" id="closeBoard">Закрыть</button></div></div>
+<div class="modal-wrap hidden" id="authModal"><div class="modal"><h2 id="authTitle">Вход в лавку</h2><div class="tabs two" id="authTabs"><span class="pill" id="authPill"></span><button data-m="login">Вход</button><button data-m="reg">Регистрация</button></div><div class="field"><input id="nickInput" maxlength="20" placeholder="Ник, например Снежный Эльф" autocomplete="username"><button class="icon-btn hidden" id="randBtn" type="button" aria-label="Случайный ник"><svg class="icon"><use href="#i-dice"/></svg></button></div><div class="field" id="passRow"><input id="passInput" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password"></div><p class="fine" id="authHint"></p><div class="err" id="authErr"></div><div class="stack"><button class="btn gold" id="authOk">Войти</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0"></script>
+<script>
+(()=>{
+'use strict';
+const SUPABASE_URL='https://dfcibvpgelwvbusrbxly.supabase.co';   // ← сюда Project URL из Supabase (Settings → API)
+const SUPABASE_KEY='sb_publishable_GGVj5uYAtt2PY6wBbZ-ZhQ_Xs8M6tVz';   // ← сюда anon public key оттуда же
+const $=id=>document.getElementById(id);
+const products=[
+ {id:'gift',name:'Подарок',price:5,icon:'i-gift'},
+ {id:'candy',name:'Конфеты',price:3,icon:'i-candy'},
+ {id:'bell',name:'Колокольчик',price:4,icon:'i-bell'},
+ {id:'star',name:'Звезда',price:6,icon:'i-star'},
+ {id:'tree',name:'Ёлочка',price:7,icon:'i-tree'},
+ {id:'snow',name:'Снежинка',price:4,icon:'i-snow'}
+];
+const santas=[
+ {name:'Санта-весельчак',mood:'Сегодня особенно рад празднику',img:'assets/santas/santa-1.jpg'},
+ {name:'Санта-хохотун',mood:'Его смех слышно на весь Северный полюс',img:'assets/santas/santa-2.jpg'},
+ {name:'Санта-мудрец',mood:'Знает секрет идеального подарка',img:'assets/santas/santa-3.jpg'},
+ {name:'Санта-изобретатель',mood:'У него всегда есть необычная идея',img:'assets/santas/santa-4.jpg'},
+ {name:'Санта-добряк',mood:'Любит дарить радость',img:'assets/santas/santa-5.jpg'},
+ {name:'Санта-шутник',mood:'Сегодня у него отличное настроение',img:'assets/santas/santa-6.jpg'}
+];
+const upgradeDefs=[
+ {id:'time',name:'Больше времени',desc:'+2 секунды на заказ за уровень',cost:65,max:3,ico:'i-clock'},
+ {id:'money',name:'Щедрые чаевые',desc:'+15% монет за выполненный заказ',cost:90,max:3,ico:'i-coin'},
+ {id:'hint',name:'Помощь эльфа',desc:'Подсвечивает товар, который ещё нужен',cost:120,max:1,ico:'i-star'}
+];
+const state={coins:0,level:1,xp:0,lives:3,combo:0,orders:0,best:0,earned:0,basket:{},order:{},time:18,maxTime:18,running:false,timer:null,lastSanta:-1,upgrades:{time:0,money:0,hint:0},sound:true,bgm:null,audioReady:false};
+const icon=id=>`<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
+function safeSound(name){if(!state.sound)return;try{const a=new Audio('sounds/'+name+'.mp3');a.volume=.55;a.play().catch(()=>{});}catch(e){}}
+function startMusic(){if(!state.sound)return;try{if(!state.bgm){state.bgm=new Audio('sounds/bgm.mp3');state.bgm.loop=true;state.bgm.volume=.22;}state.bgm.play().catch(()=>{});}catch(e){}}
+function toggleSound(){state.sound=!state.sound;$('soundBtn').innerHTML=icon(state.sound?'i-volume':'i-mute');if(state.sound){startMusic();safeSound('click')}else if(state.bgm)state.bgm.pause();}
+function load(){try{const d=JSON.parse(localStorage.getItem('santaShopSave')||'{}');state.coins=Number(d.coins)||0;state.best=Number(d.best)||0;state.level=Math.max(1,Math.min(12,Number(d.level)||1));state.xp=Math.max(0,Number(d.xp)||0);state.upgrades={...state.upgrades,...(d.upgrades||{})};$('saveNote').textContent=d.level?'Сохранение найдено · Уровень '+state.level+' · '+state.coins+' монет':'Лучше играть со звуком · Прогресс сохраняется на этом устройстве';$('startBtn').innerHTML=(d.level?'Продолжить игру ':'Начать игру ')+icon('i-gift');}catch(e){}}
+function save(){try{localStorage.setItem('santaShopSave',JSON.stringify({coins:state.coins,best:state.best,level:state.level,xp:state.xp,upgrades:state.upgrades}));$('saveNote').textContent='Прогресс сохранён на этом устройстве';}catch(e){$('saveNote').textContent='Не удалось сохранить прогресс — проверь настройки браузера';}}
+function xpNeed(){return 100+(state.level-1)*35}
+function stats(){$('coins').textContent=state.coins;$('level').textContent=state.level;$('combo').textContent=state.combo;$('comboSide').textContent=state.combo+'×';$('xpText').textContent=state.xp+' / '+xpNeed()+' XP';$('xpFill').style.width=Math.min(100,state.xp/xpNeed()*100)+'%';$('lives').textContent='♥ '.repeat(state.lives)+'♡ '.repeat(3-state.lives);}
+function renderProducts(){$('products').innerHTML=products.map(p=>`<button class="product" data-id="${p.id}"><span class="count">0</span>${icon(p.icon)}<b>${p.name}</b><small>${icon('i-coin')} ${p.price}</small></button>`).join('');$('products').querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>add(b.dataset.id)));}
+function basketSize(){return Object.values(state.basket).reduce((a,b)=>a+b,0)}
+function renderBasket(){let parts=[];products.forEach(p=>{let n=state.basket[p.id]||0;let b=$('products').querySelector(`[data-id="${p.id}"]`);if(b){b.classList.toggle('has',n>0);b.querySelector('.count').textContent=n;}if(n)parts.push(p.name+' ×'+n)});$('basketText').textContent=parts.join(', ')||'Пока пусто';$('deliverBtn').disabled=!state.running||!basketSize();}
+function renderTimer(){$('timerCircle').classList.toggle('low',state.running&&state.time<=4);$('timerText').textContent=Math.ceil(state.time);$('timerCircle').style.setProperty('--pct',Math.max(0,state.time/state.maxTime*100)+'%');}
+function random(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function makeOrder(){let order={},n=Math.min(2+Math.floor(state.level/2),6);for(let i=0;i<n;i++){let p=products[random(0,products.length-1)];order[p.id]=(order[p.id]||0)+1;}return order}
+function orderMarkup(){return products.map(p=>{let n=state.order[p.id]||0;return n?icon(p.icon).repeat(n):''}).join('')||icon('i-gift')}
+function showSanta(){let i;do{i=random(0,santas.length-1)}while(i===state.lastSanta&&santas.length>1);state.lastSanta=i;let s=santas[i],img=$('santaImage'),fallback=$('avatarFallback');fallback.classList.add('hidden');img.style.display='block';img.onerror=()=>{img.style.display='none';fallback.classList.remove('hidden')};img.src=s.img;$('customerName').textContent=s.name;$('customerMood').textContent=s.mood;$('customerMood').style.color='';$('customerArea').style.animation='none';void $('customerArea').offsetWidth;$('customerArea').style.animation='';}
+function newOrder(){if(!state.running)return;if(state.paused){state.queued=1;return}clearInterval(state.timer);state.basket={};state.order=makeOrder();state.maxTime=Math.max(10,18-(state.level-1)*.7+state.upgrades.time*2);state.time=state.maxTime;showSanta();$('orderText').innerHTML=orderMarkup();$('sceneMessage').textContent='Собери заказ и порадуй Санту!';renderBasket();renderTimer();if(state.upgrades.hint)hint();state.timer=setInterval(()=>{if(!state.running||state.paused)return;state.time=Math.max(0,state.time-.1);renderTimer();if(state.time<=0)mistake('Время вышло — покупатель не дождался!');},100);}
+function add(id){if(!state.running||state.paused)return;state.basket[id]=(state.basket[id]||0)+1;safeSound('click');renderBasket();popProduct(id);$('sceneMessage').textContent='Добавлено: '+products.find(p=>p.id===id).name;}
+function matches(){return products.every(p=>(state.basket[p.id]||0)===(state.order[p.id]||0))}
+function hint(){document.querySelectorAll('.product').forEach(b=>b.classList.remove('selected'));let p=products.find(p=>(state.basket[p.id]||0)<(state.order[p.id]||0));if(p)$('products').querySelector(`[data-id="${p.id}"]`).classList.add('selected');}
+function award(){let count=basketSize(),reward=Math.floor((18+count*3+state.level*2+Math.min(state.combo,10)*2)*(1+state.upgrades.money*.15));state.coins+=reward;state.earned+=reward;state.combo++;state.maxCombo=Math.max(state.maxCombo||0,state.combo);state.orders++;state.xp+=25+state.level*5;while(state.xp>=xpNeed()&&state.level<12){state.xp-=xpNeed();state.level++;safeSound('levelup');}state.best=Math.max(state.best,state.orders);save();stats();safeSound('buy');floaty('+'+reward);$('sceneMessage').textContent=`Отлично! +${reward} монет · заказ принят`;$('customerMood').textContent='Спасибо! Санта очень доволен';$('customerMood').style.color='var(--green)';clearInterval(state.timer);if(state.orders>=20||state.level>=12){setTimeout(()=>finish(true),900)}else setTimeout(()=>{if(state.running)newOrder()},1000);}
+function deliver(){if(!state.running||state.paused||!basketSize())return;if(!matches()){mistake('Заказ не совпадает. Проверь товары и их количество.');return;}award();}
+function mistake(msg){if(!state.running)return;clearInterval(state.timer);state.lives--;state.combo=0;safeSound('error');safeSound('santa-angry');$('mainScene').classList.remove('shake');void $('mainScene').offsetWidth;$('mainScene').classList.add('shake');$('customerMood').textContent='Санта немного расстроен';$('customerMood').style.color='var(--red)';$('sceneMessage').textContent=msg;state.basket={};stats();save();renderBasket();if(state.lives<=0)setTimeout(()=>finish(false),700);else setTimeout(()=>{if(state.running)newOrder()},900);}
+function finish(win){if(!state.running)return;state.running=false;state.paused=false;$('pauseModal').classList.add('hidden');clearInterval(state.timer);save();const nr=submitScore();setRunUI();$('resultTitle').textContent=win?'Рождественская легенда!':'Смена окончена';$('resultDescription').textContent=win?'Ты стал лучшим продавцом Северного полюса!':'Сегодня было непросто, но завтра лавка снова откроется.';$('resultCoins').textContent=state.earned;$('resultOrders').textContent=state.orders;$('resultLevel').textContent=state.level;$('resultBest').textContent=state.best;if(nr.length)$('resultDescription').textContent+=' Новый личный рекорд: '+nr.join(', ')+'!';$('resultModal').classList.remove('hidden');}
+function resetGame(){clearInterval(state.timer);state.lives=3;state.combo=0;state.maxCombo=0;state.submitted=false;state.paused=false;state.queued=0;state.orders=0;state.earned=0;state.running=true;state.basket={};state.order={};$('resultModal').classList.add('hidden');renderProducts();stats();renderBasket();startMusic();setRunUI();newOrder();}
+function renderUpgrades(){$('upgradeCoins').textContent=state.coins;$('upgradeList').innerHTML=upgradeDefs.map(u=>{let n=state.upgrades[u.id],cost=u.cost*(n+1),max=n>=u.max;return `<div class="upgrade">${icon(u.ico)}<div><b>${u.name} (${n}/${u.max})</b><small>${u.desc} · ${max?'Максимум':cost+' монет'}</small></div><button data-up="${u.id}" ${max||state.coins<cost?'disabled':''}>${max?'MAX':'Купить'}</button></div>`}).join('');$('upgradeList').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{let u=upgradeDefs.find(x=>x.id===b.dataset.up),cost=u.cost*(state.upgrades[u.id]+1);if(state.coins<cost||state.upgrades[u.id]>=u.max)return;state.coins-=cost;state.upgrades[u.id]++;save();stats();renderUpgrades();safeSound('buy');});}
+function openHelp(){$('helpModal').classList.remove('hidden')}
+$('startBtn').onclick=()=>{$('intro').classList.add('hidden');state.audioReady=true;resetGame();};
+$('introHelp').onclick=openHelp;$('helpBtn').onclick=openHelp;$('closeHelp').onclick=()=>$('helpModal').classList.add('hidden');
+$('soundBtn').onclick=toggleSound;$('deliverBtn').onclick=deliver;
+$('clearBtn').onclick=()=>{if(!state.running)return;state.basket={};renderBasket();$('sceneMessage').textContent='Корзина очищена.';safeSound('click')};
+$('upgradesBtn').onclick=()=>{renderUpgrades();$('upgradesModal').classList.remove('hidden')};$('closeUpgrades').onclick=()=>$('upgradesModal').classList.add('hidden');
+$('restartBtn').onclick=resetGame;
+['helpModal','upgradesModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)$(id).classList.add('hidden')}));
+function snow(){let c=$('snow'),ctx=c.getContext('2d'),w,h,flakes=[];function resize(){let d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);flakes=Array.from({length:Math.min(90,Math.floor(w/10))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.5,s:Math.random()*.8+.3,d:Math.random()*.5-.25,a:Math.random()*.5+.2}));}function draw(){ctx.clearRect(0,0,w,h);flakes.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,247,230,${f.a})`;ctx.fill();f.y+=f.s;f.x+=f.d;if(f.y>h+3){f.y=-3;f.x=Math.random()*w}if(f.x>w+3)f.x=-3;if(f.x< -3)f.x=w+3});requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();}
+
+const ONLINE=!!(SUPABASE_URL&&SUPABASE_KEY&&window.supabase),sb=ONLINE?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const PK='santaProfile',esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let prof=null,tab=0,mode='login',busy=false,pending=null,rkCache=null,bt=0;
+const adj=['Весёлый','Снежный','Пряничный','Заводной','Сказочный','Хрустящий','Звёздный','Уютный','Румяный','Мохнатый','Блестящий'];
+const noun=['Эльф','Олень','Снеговик','Пряник','Щелкунчик','Леденец','Гном','Мандарин','Валенок','Колокольчик'];
+const cats=[{k:'orders',n:'Заказы',u:'Больше всего заказов за одну смену'},{k:'combo',n:'Комбо',u:'Самая длинная серия заказов без ошибок'},{k:'earned',n:'Монеты',u:'Больше всего монет за одну смену'},{k:'level',n:'Уровень',u:'Самый высокий уровень продавца'}];
+const emptyRec=()=>({orders:0,combo:0,earned:0,level:1});
+function randNick(){let n;do{n=adj[random(0,adj.length-1)]+' '+noun[random(0,noun.length-1)]}while(n.length>20);return n}
+async function emailOf(n){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(n.trim().toLowerCase()));return 'u'+[...new Uint8Array(h)].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('')+'@santa-shop.app'}
+function loadLocal(){try{const p=JSON.parse(localStorage.getItem(PK));if(p&&p.nick)return p}catch(e){}return null}
+function saveLocal(){try{localStorage.setItem(PK,JSON.stringify(prof))}catch(e){}}
+function setProf(p){prof=p;refreshWho()}
+function refreshWho(){if(!prof)return;$('whoName').textContent=prof.nick;$('hdrNick').textContent=prof.nick}
+async function fetchProf(id){const {data,error}=await sb.from('players').select('*').eq('id',id).single();if(error||!data)throw new Error('noprofile');return{id:data.id,nick:data.nick,games:data.games,rec:{orders:data.orders,combo:data.combo,earned:data.earned,level:data.level}}}
+async function pushRec(){if(!prof)return;if(!ONLINE){saveLocal();return}try{const r=prof.rec,{error}=await sb.from('players').update({orders:r.orders,combo:r.combo,earned:r.earned,level:r.level,games:prof.games,updated_at:new Date().toISOString()}).eq('id',prof.id);if(error)throw error;prof.dirty=false}catch(e){prof.dirty=true}}
+function authMsg(e){const m=((e&&e.message)||'').toLowerCase();if(m==='confirm')return 'В Supabase включено подтверждение почты — выключи «Confirm email» (см. инструкцию).';if(m.includes('already'))return 'Этот ник уже занят — выбери другой.';if(m.includes('invalid login'))return 'Неверный ник или пароль.';if(m==='noprofile')return 'Профиль не найден. Зарегистрируйся заново.';if(m.includes('fetch')||m.includes('network'))return 'Нет связи с сервером. Проверь интернет.';return 'Не получилось: '+((e&&e.message)||'неизвестная ошибка')}
+function setMode(m){mode=m;const reg=m==='reg';$('authPill').style.transform=`translateX(${reg?100:0}%)`;document.querySelectorAll('#authTabs [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('randBtn').classList.toggle('hidden',!reg);$('authOk').textContent=reg?'Создать аккаунт':'Войти';$('authTitle').textContent=reg?'Новый аккаунт':'С возвращением!';$('passInput').autocomplete=reg?'new-password':'current-password';$('authHint').textContent=reg?'Ник увидят все в таблице рекордов. Пароль — от 6 символов.':'Введи ник и пароль, с которыми регистрировался.';$('authErr').textContent=''}
+function openAuth(){busy=false;$('authOk').disabled=false;$('passRow').classList.toggle('hidden',!ONLINE);$('authTabs').classList.toggle('hidden',!ONLINE);if(ONLINE)setMode(mode);else{setMode('reg');$('authTitle').textContent='Как тебя зовут?';$('authOk').textContent='Продолжить';$('authHint').textContent='Сервер рейтинга не подключён — ник сохранится только на этом устройстве.'}$('authModal').classList.remove('hidden');setTimeout(()=>$('nickInput').focus(),400)}
+async function submitAuth(){if(busy)return;const nick=$('nickInput').value.replace(/\s+/g,' ').trim(),pass=$('passInput').value,err=t=>{$('authErr').textContent=t};
+if(nick.length<2)return err('Ник — минимум 2 символа. Или нажми на кубик.');if(ONLINE&&pass.length<6)return err('Пароль — минимум 6 символов.');
+busy=true;$('authOk').disabled=true;err('');
+try{if(!ONLINE){const old=loadLocal();setProf(old&&old.nick===nick?old:{id:'local',nick,games:0,rec:emptyRec()});saveLocal()}
+else{const email=await emailOf(nick);
+if(mode==='reg'){const {data,error}=await sb.auth.signUp({email,password:pass});if(error)throw error;if(!data.session)throw new Error('confirm');const {error:e2}=await sb.from('players').insert({id:data.user.id,nick});if(e2)throw e2;setProf({id:data.user.id,nick,games:0,rec:emptyRec()})}
+else{const {data,error}=await sb.auth.signInWithPassword({email,password:pass});if(error)throw error;setProf(await fetchProf(data.user.id))}}
+$('passInput').value='';$('authModal').classList.add('hidden');safeSound('buy')}catch(e){err(authMsg(e))}
+busy=false;$('authOk').disabled=false}
+async function boot(){if(!ONLINE){prof=loadLocal();if(prof)refreshWho();else openAuth();return}
+try{const {data}=await sb.auth.getSession();if(data.session){setProf(await fetchProf(data.session.user.id));return}}catch(e){}openAuth()}
+async function logout(){if(ONLINE)try{await sb.auth.signOut()}catch(e){}prof=null;$('nickInput').value='';$('passInput').value='';openAuth()}
+function submitScore(){if(!prof||state.submitted)return[];state.submitted=true;if(!state.orders)return[];const r=prof.rec,v={orders:state.orders,combo:state.maxCombo||0,earned:state.earned,level:state.level},up=[];cats.forEach(c=>{if(v[c.k]>(r[c.k]||0)){r[c.k]=v[c.k];up.push(c.n.toLowerCase())}});prof.games=(prof.games||0)+1;pending=pushRec();return up}
+async function topList(k){const {data,error}=await sb.from('players').select('id,nick,'+k).gt('games',0).order(k,{ascending:false}).order('updated_at',{ascending:true}).limit(10);if(error)throw error;return data||[]}
+async function rankOf(k,v){const {count,error}=await sb.from('players').select('id',{count:'exact',head:true}).gt('games',0).gt(k,v);if(error)throw error;return(count||0)+1}
+async function renderBoard(){if(!prof)return;const k=cats[tab].k,token=++bt;
+$('pill').style.transform=`translateX(${tab*100}%)`;document.querySelectorAll('#tabs [data-t]').forEach((b,i)=>b.classList.toggle('on',i===tab));$('catHint').textContent=cats[tab].u;
+$('rows').innerHTML='<div class="empty">Загружаю таблицу…</div>';let list;
+try{if(pending)await pending;
+if(ONLINE){list=await topList(k);if(!rkCache)rkCache=await Promise.all(cats.map(c=>rankOf(c.k,prof.rec[c.k])))}
+else{list=prof.games?[{id:prof.id,nick:prof.nick,[k]:prof.rec[k]}]:[];rkCache=cats.map(()=>1)}}
+catch(e){if(token===bt)$('rows').innerHTML='<div class="empty">Не удалось загрузить таблицу. Проверь интернет и попробуй ещё раз.</div>';return}
+if(token!==bt)return;
+const rows=list.map((r,i)=>({...r,rk:i&&r[k]===list[i-1][k]?0:i+1}));rows.forEach((r,i)=>{if(!r.rk)r.rk=rows[i-1].rk});
+if(prof.games&&!rows.some(r=>r.id===prof.id))rows.push({id:prof.id,nick:prof.nick,[k]:prof.rec[k],rk:rkCache[tab]});
+$('rows').innerHTML=rows.length?rows.map((r,i)=>`<div class="row${r.id===prof.id?' me':''}" style="--i:${i}"><span class="rk m${r.rk<4?r.rk:0}">${r.rk}</span><span><b>${esc(r.nick)}</b>${r.id===prof.id?'<span class="tag">вы</span>':''}</span><em>${r[k]}</em></div>`).join(''):'<div class="empty">Пока никого. Сыграй смену — и займи первое место.</div>';
+const best=rkCache.indexOf(Math.min(...rkCache));
+$('skills').innerHTML=cats.map((c,i)=>`<div class="skill${prof.games&&i===best?' best':''}"><strong>${prof.games?'#'+rkCache[i]:'—'}</strong>${c.n}</div>`).join('');
+$('bestLine').textContent=prof.games?`Лучше всего у вас получается: ${cats[best].n.toLowerCase()} — ${rkCache[best]} место.`:'Сыграйте смену, чтобы увидеть своё место в каждой категории.'}
+function openBoard(){rkCache=null;renderBoard();$('boardModal').classList.remove('hidden')}
+function closeBoard(){$('boardModal').classList.add('hidden')}
+function setRunUI(){$('pauseBtn').disabled=!state.running}
+function pause(){if(!state.running||state.paused)return;state.paused=true;if(state.bgm)state.bgm.pause();$('pauseModal').classList.remove('hidden')}
+function resume(){if(!state.paused)return;state.paused=false;$('pauseModal').classList.add('hidden');if(state.sound&&state.bgm)state.bgm.play().catch(()=>{});if(state.queued){state.queued=0;newOrder()}}
+function toMenu(){submitScore();state.running=false;state.paused=false;state.queued=0;clearInterval(state.timer);if(state.bgm)state.bgm.pause();['pauseModal','resultModal','boardModal'].forEach(id=>$(id).classList.add('hidden'));setRunUI();$('startBtn').innerHTML='Начать новую смену '+icon('i-gift');$('intro').classList.remove('hidden')}
+function floaty(t){const e=document.createElement('div');e.className='floaty';e.textContent=t;$('mainScene').appendChild(e);setTimeout(()=>e.remove(),1300)}
+function popProduct(id){const b=$('products').querySelector(`[data-id="${id}"]`);if(!b)return;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function stars(){let s='';for(let i=0;i<70;i++)s+=`<i style="left:${Math.random()*100}%;top:${Math.random()*58}%;animation-delay:${(Math.random()*4).toFixed(1)}s;animation-duration:${(3+Math.random()*3).toFixed(1)}s"></i>`;$('stars').innerHTML=s}
+function garland(){const arcs=Math.max(4,Math.round(innerWidth/220)),cols=['#ff5d5d','#ffd36b','#6bd89a','#6ab7ff'];let d='M0 4',h='',n=0;for(let a=0;a<arcs;a++){d+=` Q${(a+.5)*100/arcs} 30 ${(a+1)*100/arcs} 4`;for(let k=0;k<4;k++){const t=(k+.5)/4,x=(a+t)/arcs*100,y=4+52*t*(1-t);h+=`<span class="bulb" style="left:${x}%;top:${y}px;--c:${cols[n%4]};--d:${(n*.37%2.8).toFixed(2)}s"></span>`;n++}}$('garland').innerHTML=`<svg viewBox="0 0 100 46" preserveAspectRatio="none"><path d="${d}"/></svg>`+h}
+['coins','level','combo'].forEach(id=>new MutationObserver(()=>{const e=$(id);if(e.dataset.v===e.textContent)return;e.dataset.v=e.textContent;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}).observe($(id),{childList:true}));
+$('pauseBtn').onclick=pause;$('resumeBtn').onclick=resume;$('pauseMenu').onclick=toMenu;$('resMenu').onclick=toMenu;
+$('introBoard').onclick=openBoard;$('pauseBoard').onclick=openBoard;$('resBoard').onclick=openBoard;$('closeBoard').onclick=closeBoard;
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=+b.dataset.t;renderBoard();safeSound('click')}});
+$('changeNick').onclick=logout;$('randBtn').onclick=()=>{$('nickInput').value=randNick();$('authErr').textContent='';safeSound('click')};
+$('authTabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)});$('authOk').onclick=submitAuth;
+['nickInput','passInput'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')submitAuth()}));
+$('boardModal').addEventListener('click',e=>{if(e.target.id==='boardModal')closeBoard()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='Escape'&&!$('boardModal').classList.contains('hidden')){closeBoard();return}if(e.key==='Escape'||e.code==='KeyP'){state.paused?resume():pause()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+load();stats();renderProducts();renderBasket();$('soundBtn').innerHTML=icon('i-volume');snow();
+stars();garland();addEventListener('resize',garland);setRunUI();boot();
+
+})();
+</script>
+</body>
+</html>
